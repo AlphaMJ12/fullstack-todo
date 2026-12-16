@@ -1,13 +1,13 @@
 from django.db import models
+from django.contrib.auth.models import User  # <-- Add this import
 
 class Task(models.Model):
-    # This creates a column for the task title
+    # Add this line: Link each task to a User. If a user is deleted, delete their tasks too.
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True) 
+    
     title = models.CharField(max_length=200)
-    # This creates a True/False column, defaulting to False
     completed = models.BooleanField(default=False)
-    # This automatically saves the date and time the task was created
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        # This tells the admin panel how to display the task name
         return self.title
